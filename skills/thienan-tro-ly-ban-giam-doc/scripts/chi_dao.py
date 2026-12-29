@@ -58,18 +58,18 @@ def main():
             cb.append(f"{ma}: có gia hạn nhưng thiếu han_goc, đang chấm theo hạn mới")
         if gh >= 2 and tt in ("chua", "dang"):
             cb.append(f"{ma}: đã gia hạn {gh} lần")
-        ds.append((ma, chu(d, "noi_dung"), chu(d, "don_vi"), chu(d, "nguoi"), han, TEN[tt], nhan, tre, gh, (moc - goc).days if goc and tt in ("chua", "dang") and moc > goc else (xong - goc).days if goc and tt == "xong" and xong and xong > goc else None))
+        ds.append((ma, chu(d, "noi_dung"), chu(d, "don_vi"), chu(d, "nguoi"), han, TEN[tt], nhan, tre, gh, (moc - goc).days if goc and tt in ("chua", "dang") and moc > goc else (xong - goc).days if goc and tt == "xong" and xong and xong > goc else None, goc, xong))
     thu_tu = ["QUÁ HẠN", "CHƯA CÓ HẠN", "Sắp đến hạn", "Trong hạn", "Xong, thiếu ngày", "Xong trễ", "Xong đúng hạn", "Dừng"]
     ds.sort(key=lambda x: (thu_tu.index(x[6]), -x[7], x[4] or dt.date.max))
 
     wb = Workbook()
     ws = wb.active
     ws.title = "Chỉ đạo"
-    tieu_de(ws, f"THEO DÕI CHỈ ĐẠO ĐẾN {moc:%d/%m/%Y}", 10)
-    hang_tieu_de(ws, 3, ["Mã", "Nội dung", "Đơn vị", "Người phụ trách", "Hạn", "Trạng thái", "Đánh giá", "Trễ (ngày)", "Lần gia hạn", "Trễ so hạn gốc"],
-                 [10, 52, 18, 22, 12, 12, 16, 9, 9, 11])
+    tieu_de(ws, f"THEO DÕI CHỈ ĐẠO ĐẾN {moc:%d/%m/%Y}", 12)
+    hang_tieu_de(ws, 3, ["Mã", "Nội dung", "Đơn vị", "Người phụ trách", "Hạn", "Trạng thái", "Đánh giá", "Trễ (ngày)", "Lần gia hạn", "Trễ so hạn gốc", "Hạn gốc", "Ngày xong"],
+                 [10, 52, 18, 22, 12, 12, 16, 9, 9, 11, 12, 12])
     for i, x in enumerate(ds, 4):
-        ghi_hang(ws, i, [an_toan(v) for v in x], {5: "dd/mm/yyyy"},
+        ghi_hang(ws, i, [an_toan(v) for v in x], {5: "dd/mm/yyyy", 11: "dd/mm/yyyy", 12: "dd/mm/yyyy"},
                  nen=NEN_CANH_BAO if x[6] in ("QUÁ HẠN", "CHƯA CÓ HẠN") else NEN_NHAP if x[6] == "Sắp đến hạn" else None)
     dv = wb.create_sheet("Theo đơn vị")
     hang_tieu_de(dv, 1, ["Đơn vị", "Tổng", "Đang mở", "Quá hạn", "Xong đúng hạn", "Xong trễ", "Tỷ lệ đúng hạn"], [28, 9, 10, 10, 15, 10, 15])
