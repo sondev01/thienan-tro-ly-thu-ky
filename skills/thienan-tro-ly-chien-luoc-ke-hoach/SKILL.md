@@ -37,7 +37,8 @@ Khi người dùng có số liệu, lập tệp CSV đúng cột rồi chạy c�
 python scripts/ngan_sach.py ngan_sach.csv --nguong-pct 5 --nguong-tien 500 -o ngan_sach.xlsx
 Cột: khoan_muc, loai (thu/chi), kh_nam, kh_luy_ke, tt_luy_ke  (tùy chọn: uoc_ca_nam, bien_doi)
 bien_doi = co: chi phí chạy theo doanh thu (giá vốn, hoa hồng...). Công cụ so với kế hoạch đã chỉnh theo doanh thu thực tế,
-để không gọi việc làm ít hơn là tiết kiệm.
+để không gọi việc làm ít hơn là tiết kiệm. Có nhiều nguồn thu: ghi đúng tên khoản thu mà chi phí đó chạy theo (ví dụ Doanh thu xây lắp)
+thay cho chữ co.
 ```
 
 ## Bàn giao

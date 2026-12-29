@@ -79,6 +79,11 @@ def main():
         ghi_hang(dv, i, [an_toan(t), len(n), sum(v in thu_tu[:4] for v in n), n.count("QUÁ HẠN"), n.count("Xong đúng hạn"),
                          n.count("Xong trễ"), f'=IF(D{i}+E{i}+F{i}=0,"",E{i}/(D{i}+E{i}+F{i}))'], {7: "0%"})
         print(f"  {t}: {len(n)} việc, quá hạn {n.count('QUÁ HẠN')}, xong đúng hạn {n.count('Xong đúng hạn')}, xong trễ {n.count('Xong trễ')}")
+    n, c = [x[6] for x in ds], 1 + len({x[2] for x in ds})
+    if n:
+        ghi_hang(dv, c + 1, ["TOÀN CÔNG TY"] + [f"=SUM({x}2:{x}{c})" for x in "BCDEF"] + [f'=IF(D{c + 1}+E{c + 1}+F{c + 1}=0,"",E{c + 1}/(D{c + 1}+E{c + 1}+F{c + 1}))'], {7: "0%"}, dam=True)
+        m, d_ = n.count("Xong đúng hạn"), n.count("QUÁ HẠN") + n.count("Xong đúng hạn") + n.count("Xong trễ")
+        print(f"  TOÀN CÔNG TY: {len(n)} việc, quá hạn {n.count('QUÁ HẠN')}, xong đúng hạn {m}, xong trễ {n.count('Xong trễ')}" + (f", tỷ lệ đúng hạn {m / d_:.0%}" if d_ else ""))
     ghi_canh_bao(ws, 5 + len(ds), cb, 2)
     ng = wb.create_sheet("Theo người")
     hang_tieu_de(ng, 1, ["Người", "Tổng", "Đang giữ", "Quá hạn", "Trễ nhiều nhất (ngày)", "Xong đúng hạn", "Xong trễ"], [28, 9, 10, 10, 14, 15, 10])

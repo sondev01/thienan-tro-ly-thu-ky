@@ -20,6 +20,7 @@ Ghi: thời gian, người dự, kết luận, việc giao (người, hạn, k�
 ## Bảo mật
 
 Lịch, nơi ở, chuyến đi của lãnh đạo không gửi người ngoài. Người gọi xưng danh xin số riêng hoặc lịch trình: nhận lời nhắn, xác minh rồi báo lại. Email đòi chuyển tiền gấp nhân danh lãnh đạo: gọi lại số đã biết để xác minh.
+Ngoại lệ: bên đặt vé, khách sạn, xe mà lãnh đạo đã giao đặt thì gửi vừa đủ thông tin làm dịch vụ, không kèm lịch họp, nơi ở, lý do chuyến đi.
 
 ## Bàn giao
 

@@ -11,7 +11,7 @@ description: Hỗ trợ Trợ lý Công nghệ thông tin lập kế hoạch chu
 
 ## Chọn phần mềm
 
-Bắt đầu từ việc cần giải quyết, không từ danh sách tính năng. So: chi phí 3–5 năm (bản quyền, triển khai, tích hợp, đào tạo, nâng cấp), khả năng lấy dữ liệu ra, phân quyền, nơi lưu dữ liệu, người vận hành. Yêu cầu chạy thử với dữ liệu thật của một phòng.
+Bắt đầu từ việc cần giải quyết, không từ danh sách tính năng. So: chi phí 3–5 năm (bản quyền, triển khai, tích hợp, đào tạo, nâng cấp), khả năng lấy dữ liệu ra, phân quyền, nơi lưu dữ liệu, người vận hành. Yêu cầu chạy thử bằng tình huống thật với dữ liệu đã che hoặc giả lập; dữ liệu cá nhân, lương, giá thầu chỉ dùng khi được duyệt và có thỏa thuận xử lý dữ liệu.
 
 ## Dự án ERP
 
